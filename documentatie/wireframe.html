@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huisstijl & wireframe – Haarlem Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1E1442;   /* tekst / donkere achtergrond */
+    --lav:#F6F0FF;     /* lichte achtergrond */
+    --sakura:#FF7EB6;  /* decoratie, op donker */
+    --magenta:#C2185B; /* knoppen, koppen op licht */
+    --cyan:#3FC1FF;    /* links/accent op donker */
+    --star:#FFE45E;    /* highlights, badges */
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"M PLUS Rounded 1c",sans-serif;background:var(--lav);color:var(--night);padding:24px;
+    background-image:radial-gradient(var(--sakura) 1px,transparent 1.5px);background-size:22px 22px}
+  h1,h2,h3{font-family:"Dela Gothic One",sans-serif;font-weight:400;margin:.2em 0;letter-spacing:.5px}
+  .jp{font-size:.55em;color:var(--magenta);display:block;letter-spacing:4px}
+  section.doc{max-width:1040px;margin:0 auto 40px;background:#fff;padding:28px;border:3px solid var(--night);
+    border-radius:18px;box-shadow:8px 8px 0 var(--night)}
+
+  /* ---------- palet ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .sw{height:120px;border:3px solid var(--night);border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;box-shadow:4px 4px 0 var(--night)}
+  .sw small{font-weight:400}
+  .type-demo .h{font-family:"Dela Gothic One";font-size:46px;color:var(--magenta);text-shadow:3px 3px 0 var(--star)}
+
+  /* ---------- gedeelde anime-componenten ---------- */
+  .btn{display:inline-block;font-family:"Dela Gothic One";background:var(--magenta);color:#fff;padding:12px 26px;border:3px solid var(--night);
+    border-radius:999px;box-shadow:4px 4px 0 var(--night);text-decoration:none;transition:transform .15s}
+  .btn:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:6px 6px 0 var(--night)}
+  .btn.alt{background:var(--star);color:var(--night)}
+  .bubble{position:relative;background:#fff;border:3px solid var(--night);border-radius:24px;padding:16px 20px}
+  .bubble::after{content:"";position:absolute;left:40px;bottom:-18px;width:26px;height:26px;background:#fff;
+    border-right:3px solid var(--night);border-bottom:3px solid var(--night);transform:skewY(30deg) rotate(30deg)}
+  .tag{display:inline-block;background:var(--star);border:2px solid var(--night);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
+  .sparkle{position:absolute;color:var(--star);font-size:26px;animation:twinkle 2s infinite ease-in-out}
+  @keyframes twinkle{50%{opacity:.2;transform:scale(.6) rotate(45deg)}}
+  .petal{position:absolute;top:-20px;width:14px;height:10px;background:var(--sakura);border-radius:14px 0;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(480px) rotate(360deg) translateX(60px)}}
+
+  /* ---------- mock homepage ---------- */
+  .site{border:3px solid var(--night);border-radius:16px;overflow:hidden;background:var(--lav)}
+  .nav{display:flex;justify-content:space-between;align-items:center;background:var(--night);color:#fff;padding:12px 20px}
+  .logo{font-family:"Dela Gothic One";font-size:22px;color:var(--star);transform:rotate(-3deg)}
+  .logo span{color:var(--sakura)}
+  .nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:700}
+  .nav a:hover{color:var(--cyan)}
+  .lang{border:2px solid var(--cyan);border-radius:999px;padding:2px 10px;color:var(--cyan)!important}
+
+  .hero{position:relative;min-height:400px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,.07) 0deg 3deg, transparent 3deg 9deg),
+      radial-gradient(circle at 50% 55%, #4a2d8f 0%, var(--night) 70%)}
+  .hero h1{font-size:64px;line-height:1;color:#fff;text-shadow:4px 4px 0 var(--magenta),8px 8px 0 var(--night)}
+  .hero .kata{font-family:"M PLUS Rounded 1c";font-weight:800;letter-spacing:10px;color:var(--sakura);font-size:20px}
+  .hero p{max-width:460px;margin:14px auto 24px;font-size:17px}
+
+  .intro{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;padding:36px 28px}
+  .chibi{width:120px;height:120px;border-radius:50%;border:3px solid var(--night);background:var(--sakura);display:flex;align-items:center;justify-content:center;font-size:52px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 28px 32px}
+  .card{background:#fff;border:3px solid var(--night);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--night);transition:transform .2s}
+  .card:hover{transform:translateY(-6px) rotate(-1deg)}
+  .card .img{height:120px;background:repeating-linear-gradient(-45deg,#e7dcff 0 12px,#f6f0ff 12px 24px);display:flex;align-items:center;justify-content:center;font-weight:800;color:#6a5a99;position:relative}
+  .card .ep{position:absolute;top:8px;left:8px;background:var(--night);color:var(--star);font-family:"Dela Gothic One";font-size:12px;padding:3px 8px;border-radius:6px}
+  .card .body{padding:12px 14px}
+  .card h3{font-size:17px}
+
+  .route{display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:0 28px 32px}
+  .map{border:3px dashed var(--night);border-radius:16px;min-height:200px;display:flex;align-items:center;justify-content:center;background:#fff}
+  .stops{list-style:none;padding:0;margin:0;counter-reset:s}
+  .stops li{counter-increment:s;padding:6px 0;font-weight:700}
+  .stops li::before{content:counter(s);display:inline-block;width:26px;height:26px;margin-right:8px;text-align:center;line-height:22px;border:2px solid var(--night);border-radius:50%;background:var(--sakura)}
+
+  footer.f{background:var(--night);color:var(--lav);padding:16px 28px;font-size:14px}
+
+  /* ---------- quiz ---------- */
+  .quiz{background:var(--night);color:#fff;padding:28px;border-radius:16px;position:relative;overflow:hidden}
+  .hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-weight:800}
+  .xp{flex:1;margin:0 16px;height:16px;border:2px solid #fff;border-radius:999px;overflow:hidden;background:#2f2363}
+  .xp div{width:30%;height:100%;background:linear-gradient(90deg,var(--sakura),var(--star))}
+  .quiz .bubble{color:var(--night);font-weight:700;font-size:18px;margin-bottom:34px}
+  .answers{display:grid;gap:10px}
+  .answers label{display:block;background:#2f2363;border:3px solid var(--cyan);border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:700}
+  .answers label:hover{background:var(--cyan);color:var(--night)}
+  details{margin-top:16px}
+  summary{cursor:pointer;color:var(--star);font-weight:800}
+
+  .wf-note{font-size:13px;color:#5b4f86;margin-top:6px}
+  @media (max-width:700px){.cards,.route{grid-template-columns:1fr}.hero h1{font-size:42px}.intro{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section class="doc">
+  <h1><span class="jp">スタイルガイド</span>Haarlem Quest – Huisstijl</h1>
+  <h2>Kleurenpalet</h2>
+  <div class="swatches">
+    <div class="sw" style="background:#1E1442;color:#F6F0FF">Midnight<small>#1E1442</small></div>
+    <div class="sw" style="background:#F6F0FF">Lavender Sky<small>#F6F0FF</small></div>
+    <div class="sw" style="background:#FF7EB6">Sakura<small>#FF7EB6</small></div>
+    <div class="sw" style="background:#C2185B;color:#fff">Magenta<small>#C2185B</small></div>
+    <div class="sw" style="background:#3FC1FF">Cyber Cyan<small>#3FC1FF</small></div>
+    <div class="sw" style="background:#FFE45E">Star Yellow<small>#FFE45E</small></div>
+  </div>
+  <h2 style="margin-top:20px">Typografie</h2>
+  <div class="type-demo">
+    <div class="h">HAARLEM QUEST!</div>
+    <p><b>Dela Gothic One</b> voor koppen (dik, Japanse posterstijl) · <b>M PLUS Rounded 1c</b> voor tekst (rond, "kawaii", ondersteunt ook Japanse tekens: ハーレム).</p>
+  </div>
+  <h2 style="margin-top:20px">Componenten</h2>
+  <p style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <a class="btn" href="#">Start de quest!</a>
+    <a class="btn alt" href="#">Bekijk locaties</a>
+    <span class="tag">EP. 03</span>
+    <span class="tag" style="background:var(--cyan)">+10 XP</span>
+  </p>
+  <div class="bubble" style="max-width:360px;margin-top:14px">Tekstballon voor vragen en uitleg ✦</div>
+</section>
+
+<section class="doc">
+  <h1><span class="jp">ホームページ</span>Wireframe – Homepage</h1>
+  <div class="site">
+    <nav class="nav">
+      <div class="logo">HAARLEM <span>QUEST</span> ✦</div>
+      <div><a href="#">Home</a><a href="#">Locaties</a><a href="#">Puzzeltocht</a><a href="#">Over ons</a><a href="#" class="lang">NL | EN</a></div>
+    </nav>
+
+    <div class="hero">
+      <span class="sparkle" style="top:40px;left:12%">✦</span>
+      <span class="sparkle" style="top:90px;right:14%;animation-delay:.6s">✦</span>
+      <span class="sparkle" style="bottom:60px;left:20%;animation-delay:1.2s">✧</span>
+      <span class="petal" style="left:10%;animation-duration:7s"></span>
+      <span class="petal" style="left:30%;animation-duration:9s;animation-delay:2s"></span>
+      <span class="petal" style="left:62%;animation-duration:8s;animation-delay:1s"></span>
+      <span class="petal" style="left:85%;animation-duration:10s;animation-delay:3s"></span>
+      <div>
+        <div class="kata">ハーレム・クエスト</div>
+        <h1>HAARLEM<br>QUEST</h1>
+        <p>Ontdek de anime-, manga- en stripplekken van Haarlem in 16 episodes. Verdien XP bij elke vraag!</p>
+        <a class="btn" href="#">Start de quest! ▶</a>
+      </div>
+    </div>
+
+    <div class="intro">
+      <div class="chibi">😺</div>
+      <div class="bubble">
+        <b>Hoi! Ik ben Kat-chan, je gids.</b> De tocht duurt zo'n 2 uur en gaat langs stripwinkels, een theater ontworpen door een striptekenaar en de beste ramen van de stad.
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="img"><span class="ep">EP. 01</span>Foto</div><div class="body"><span class="tag">Manga</span><h3>Jopo de Pojo</h3>Strip- en mangawinkel</div></div>
+      <div class="card"><div class="img"><span class="ep">EP. 04</span>Foto</div><div class="body"><span class="tag">Architectuur</span><h3>De Schuur</h3>Ontworpen door Joost Swarte</div></div>
+      <div class="card"><div class="img"><span class="ep">EP. 07</span>Foto</div><div class="body"><span class="tag">Food</span><h3>Ramen Brothers</h3>Ramen zoals in anime</div></div>
+    </div>
+
+    <div class="route">
+      <div class="map">🗺️ Google Maps-embed met 16 stops</div>
+      <ol class="stops">
+        <li>Jopo de Pojo</li><li>Tabletop Kingdom</li><li>D6 Gaming</li><li>De Schuur</li><li>… t/m 16</li>
+      </ol>
+    </div>
+
+    <footer class="f">✦ Gemaakt door [namen] · Bronnen · © 2026</footer>
+  </div>
+</section>
+
+<section class="doc">
+  <h1><span class="jp">クイズ</span>Wireframe – Puzzeltocht</h1>
+  <div class="quiz">
+    <span class="sparkle" style="top:14px;right:20px">✦</span>
+    <div class="hud"><span>EP. 04 / 16</span><div class="xp"><div></div></div><span>30 XP</span></div>
+    <div class="bubble">Welke striptekenaar ontwierp het gebouw van De Schuur?</div>
+    <div class="answers">
+      <label><input type="radio" name="q4"> a) Hergé</label>
+      <label><input type="radio" name="q4"> b) Joost Swarte</label>
+      <label><input type="radio" name="q4"> c) Marten Toonder</label>
+    </div>
+    <details><summary>✦ Bekijk antwoord</summary><p>b) Joost Swarte, samen met Mecanoo (2003). +10 XP!</p></details>
+  </div>
+  <p class="wf-note">Werkt met alleen HTML en CSS: radioknoppen voor de keuze en &lt;details&gt; om het antwoord te tonen.</p>
+</section>
+
+<section class="doc">
+  <h1><span class="jp">ロケーション</span>Wireframe – Locatiepagina</h1>
+  <div class="card" style="display:grid;grid-template-columns:240px 1fr">
+    <div class="img" style="height:auto;min-height:180px"><span class="ep">EP. 01</span>Foto</div>
+    <div class="body">
+      <span class="tag">Strip- en mangawinkel</span>
+      <h3 style="font-size:24px">Jopo de Pojo</h3>
+      <p>📍 Kleine Houtstraat 8</p>
+      <p><b>Uitleg:</b> korte tekst over de locatie.</p>
+      <p><b>Waarom gaan?</b> Waarom het interessant is.</p>
+    </div>
+  </div>
+  <p class="wf-note">Herhaal dit paneel 16× en wissel de foto links/rechts af, zoals manga-panelen.</p>
+</section>
+
+</body>
+</html>

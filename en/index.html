@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haarlem Quest – Anime & Comic Puzzle Trail</title>
+  <meta name="description" content="A puzzle trail past Haarlem's anime, manga and comic spots in 10 episodes.">
+  <link rel="alternate" hreflang="nl" href="../index.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+  <!-- Leaflet: bibliotheek voor de kaart met speldjes -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">HAARLEM <span>QUEST</span> ✦</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="quiz.html">Puzzle trail</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a class="lang" href="../index.html" hreflang="nl" lang="nl">NL</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero: the "anime opening" of the site -->
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="sparkle s1" aria-hidden="true">✦</span>
+    <span class="sparkle s2" aria-hidden="true">✦</span>
+    <span class="sparkle s3" aria-hidden="true">✧</span>
+    <span class="sparkle s4" aria-hidden="true">✧</span>
+    <span class="petal p1" aria-hidden="true"></span>
+    <span class="petal p2" aria-hidden="true"></span>
+    <span class="petal p3" aria-hidden="true"></span>
+    <span class="petal p4" aria-hidden="true"></span>
+    <span class="petal p5" aria-hidden="true"></span>
+
+    <div>
+      <h1 id="hero-title"><span class="jp" lang="ja" aria-hidden="true">ハーレム・クエスト</span>HAARLEM<br>QUEST</h1>
+      <p>Discover Haarlem's anime, manga and comic spots in 10 episodes. Answer a question at every stop and earn XP!</p>
+      <a class="btn" href="quiz.html">Start the quest! ▶</a>
+    </div>
+  </section>
+
+  <main id="content">
+
+    <!-- Mascot Kat-chan explains -->
+    <section class="intro" aria-label="Guide explanation">
+      <div class="chibi" aria-hidden="true">😺</div>
+      <div class="bubble">
+        <p><strong>Hi! I'm Kat-chan, your guide.</strong> We start at Nagoya, Haarlem's first Japanese restaurant, and walk past manga shops, anime merch, card games, bubble tea and the tastiest ramen in town. The last part to the cinema is by bike or bus.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="facts-title">
+      <h2 id="facts-title"><span class="jp" lang="ja" aria-hidden="true">データ</span>The quest in numbers</h2>
+      <ul class="facts">
+        <li><strong>10</strong> episodes (locations)</li>
+        <li><strong>±2 hrs</strong> walking and puzzling</li>
+        <li><strong>100 XP</strong> to earn</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="featured-title">
+      <h2 id="featured-title" class="page-title"><span class="jp" lang="ja" aria-hidden="true">ハイライト</span>Featured episodes</h2>
+      <ul class="cards">
+        <li>
+          <article class="card">
+            <div class="panel-img" aria-hidden="true"><span class="ep">EP. 03</span>📚</div>
+            <div class="body">
+              <span class="tag">Manga</span>
+              <h3>Jopo de Pojo</h3>
+              <p>Comic shop and reading café full of manga and graphic novels.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <div class="panel-img" aria-hidden="true"><span class="ep">EP. 05</span>⚡</div>
+            <div class="body">
+              <span class="tag">Anime · Cards</span>
+              <h3>CollectableWorld</h3>
+              <p>Pokémon and One Piece cards and figures: a real anime shop.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <div class="panel-img" aria-hidden="true"><span class="ep">EP. 07</span>🍜</div>
+            <div class="body">
+              <span class="tag">Food</span>
+              <h3>Ramen Brothers</h3>
+              <p>Ramen like Naruto eats, right in the middle of Haarlem.</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="center"><a class="btn btn-alt" href="locations.html">See all 10 locations</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="route-title">
+      <h2 id="route-title"><span class="jp" lang="ja" aria-hidden="true">ルート</span>The route</h2>
+      <div class="route">
+        <div class="map">
+          <div id="kaart" role="region" aria-label="Map of Haarlem with the 10 locations"></div>
+        </div>
+        <div>
+          <ol class="stops">
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.37999,4.63862&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to Nagoya in Google Maps (opens in new tab)" title="Route to Nagoya in Google Maps (opens in new tab)">1</a>
+              <a href="locations.html#ep01">Nagoya</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.38100,4.63548&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to &amp;Tea Yucha in Google Maps (opens in new tab)" title="Route to &amp;Tea Yucha in Google Maps (opens in new tab)">2</a>
+              <a href="locations.html#ep02">&amp;Tea Yucha</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.37930,4.63678&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to Jopo de Pojo in Google Maps (opens in new tab)" title="Route to Jopo de Pojo in Google Maps (opens in new tab)">3</a>
+              <a href="locations.html#ep03">Jopo de Pojo</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.37893,4.63646&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to Tabletop Kingdom in Google Maps (opens in new tab)" title="Route to Tabletop Kingdom in Google Maps (opens in new tab)">4</a>
+              <a href="locations.html#ep04">Tabletop Kingdom</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.37831,4.63222&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to CollectableWorld in Google Maps (opens in new tab)" title="Route to CollectableWorld in Google Maps (opens in new tab)">5</a>
+              <a href="locations.html#ep05">CollectableWorld</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.37857,4.63177&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to De Toyboys in Google Maps (opens in new tab)" title="Route to De Toyboys in Google Maps (opens in new tab)">6</a>
+              <a href="locations.html#ep06">De Toyboys</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.38428,4.63528&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to Ramen Brothers in Google Maps (opens in new tab)" title="Route to Ramen Brothers in Google Maps (opens in new tab)">7</a>
+              <a href="locations.html#ep07">Ramen Brothers</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.38651,4.63638&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="Route to Spellenhuis in Google Maps (opens in new tab)" title="Route to Spellenhuis in Google Maps (opens in new tab)">8</a>
+              <a href="locations.html#ep08">Spellenhuis</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.35813,4.65514&amp;travelmode=bicycling" target="_blank" rel="noopener" aria-label="Route to Kinepolis in Google Maps (opens in new tab)" title="Route to Kinepolis in Google Maps (opens in new tab)">9</a>
+              <a href="locations.html#ep09">Kinepolis</a>
+            </li>
+            <li>
+              <a class="nr" href="https://www.google.com/maps/dir/?api=1&amp;destination=52.35813,4.65602&amp;travelmode=bicycling" target="_blank" rel="noopener" aria-label="Route to Sukiya in Google Maps (opens in new tab)" title="Route to Sukiya in Google Maps (opens in new tab)">10</a>
+              <a href="locations.html#ep10">Sukiya</a>
+            </li>
+          </ol>
+          <p class="note">Click a pin or name for more info, or a number for the route from your location in Google Maps. Stops 9 and 10 are in Schalkwijk (zoom out to see them): take a bike or the bus.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="festival-title">
+      <h2 id="festival-title"><span class="jp" lang="ja" aria-hidden="true">フェスティバル</span>Stripdagen Haarlem</h2>
+      <p>Every two years Haarlem turns into one big comic festival: the <strong>Stripdagen Haarlem</strong>. The festival is free and has exhibitions all over the city. De Koepel hosts the fair, signing sessions and workshops. In 2026 it took place on 30 and 31 May. The owner of Jopo de Pojo (EP. 03) chairs the festival.</p>
+      <p><a href="https://www.stripdagenhaarlem.nl/" hreflang="nl">More about the Stripdagen (Dutch) ↗</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>✦ Haarlem Quest · Made by [name 1] &amp; [name 2] · ROC Nova College · 2026</p>
+      <p><a href="about.html#sources">Sources</a></p>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../js/kaart.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzle Trail – Haarlem Quest</title>
+  <meta name="description" content="Answer 10 questions about Haarlem's anime and comic spots and earn XP.">
+  <link rel="alternate" hreflang="nl" href="../pages/puzzeltocht.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">HAARLEM <span>QUEST</span> ✦</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="quiz.html" aria-current="page">Puzzle trail</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a class="lang" href="../pages/puzzeltocht.html" hreflang="nl" lang="nl">NL</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <h1 class="page-title"><span class="jp" lang="ja" aria-hidden="true">クイズ</span>The puzzle trail</h1>
+
+    <section class="intro" aria-label="Guide explanation">
+      <div class="chibi" aria-hidden="true">😺</div>
+      <div class="bubble">
+        <p><strong>How it works:</strong> walk the route from EP. 01 to EP. 10. At every stop you pick an answer. Correct = green and <strong>+10 XP</strong>, wrong = red. Stuck? Open the hint. Your total score is at the bottom!</p>
+      </div>
+    </section>
+
+    <!-- The form is never sent: everything happens in CSS (see style.css, part 10) -->
+    <form class="quiz" aria-label="Puzzle trail with 10 questions">
+
+      <fieldset class="question" id="q01">
+        <legend><span>EP. 01 / 10</span> Nagoya</legend>
+        <p class="bubble">What is teppanyaki?</p>
+        <div class="answers">
+          <label><input type="radio" name="q01" class="correct"> a) Cooking on a hot iron plate</label>
+          <label><input type="radio" name="q01"> b) Raw fish on rice</label>
+          <label><input type="radio" name="q01"> c) Noodle soup</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>The chefs cook right in front of you.</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q02">
+        <legend><span>EP. 02 / 10</span> &amp;Tea Yucha</legend>
+        <p class="bubble">Which country does bubble tea originally come from?</p>
+        <div class="answers">
+          <label><input type="radio" name="q02"> a) Japan</label>
+          <label><input type="radio" name="q02" class="correct"> b) Taiwan</label>
+          <label><input type="radio" name="q02"> c) South Korea</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>&amp;Tea Yucha calls itself a Taiwanese bubble tea bar.</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q03">
+        <legend><span>EP. 03 / 10</span> Jopo de Pojo</legend>
+        <p class="bubble">What is Jopo de Pojo besides a comic shop?</p>
+        <div class="answers">
+          <label><input type="radio" name="q03" class="correct"> a) A reading café</label>
+          <label><input type="radio" name="q03"> b) A cinema</label>
+          <label><input type="radio" name="q03"> c) A hair salon</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>You can sit down and read there.</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q04">
+        <legend><span>EP. 04 / 10</span> Tabletop Kingdom</legend>
+        <p class="bubble">What does the abbreviation TCG stand for?</p>
+        <div class="answers">
+          <label><input type="radio" name="q04"> a) Total Card Game</label>
+          <label><input type="radio" name="q04" class="correct"> b) Trading Card Game</label>
+          <label><input type="radio" name="q04"> c) Team Comic Group</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>You can trade the cards with friends.</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q05">
+        <legend><span>EP. 05 / 10</span> CollectableWorld</legend>
+        <p class="bubble">Cards from which two series does CollectableWorld sell?</p>
+        <div class="answers">
+          <label><input type="radio" name="q05" class="correct"> a) Pokémon and One Piece</label>
+          <label><input type="radio" name="q05"> b) Harry Potter and Star Wars</label>
+          <label><input type="radio" name="q05"> c) Marvel and DC</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>A yellow electric mouse and a pirate captain.</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q06">
+        <legend><span>EP. 06 / 10</span> De Toyboys</legend>
+        <p class="bubble">What does De Toyboys sell besides vintage toys?</p>
+        <div class="answers">
+          <label><input type="radio" name="q06"> a) Bikes</label>
+          <label><input type="radio" name="q06" class="correct"> b) Action figures and anime collectibles</label>
+          <label><input type="radio" name="q06"> c) Clothes</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>Think of Pokémon figures.</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q07">
+        <legend><span>EP. 07 / 10</span> Ramen Brothers</legend>
+        <p class="bubble">What is the main dish at Ramen Brothers?</p>
+        <div class="answers">
+          <label><input type="radio" name="q07"> a) Sushi</label>
+          <label><input type="radio" name="q07" class="correct"> b) Ramen (noodle soup)</label>
+          <label><input type="radio" name="q07"> c) Takoyaki</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>It's in the name!</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q08">
+        <legend><span>EP. 08 / 10</span> Spellenhuis</legend>
+        <p class="bubble">Which card game from an anime can you buy at Spellenhuis?</p>
+        <div class="answers">
+          <label><input type="radio" name="q08"> a) Klaverjassen (a Dutch card game)</label>
+          <label><input type="radio" name="q08" class="correct"> b) Pokémon</label>
+          <label><input type="radio" name="q08"> c) Crazy Eights</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>Gotta catch 'em all!</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q09">
+        <legend><span>EP. 09 / 10</span> Kinepolis</legend>
+        <p class="bubble">In which area is Kinepolis Haarlem located?</p>
+        <div class="answers">
+          <label><input type="radio" name="q09"> a) Waarderpolder</label>
+          <label><input type="radio" name="q09"> b) Grote Markt</label>
+          <label><input type="radio" name="q09" class="correct"> c) Schalkwijk</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>You need a bike or bus to get there.</p></details>
+      </fieldset>
+
+      <fieldset class="question" id="q10">
+        <legend><span>EP. 10 / 10</span> Sukiya</legend>
+        <p class="bubble">Next to which building is the restaurant Sukiya?</p>
+        <div class="answers">
+          <label><input type="radio" name="q10"> a) Jopo de Pojo</label>
+          <label><input type="radio" name="q10"> b) The station</label>
+          <label><input type="radio" name="q10" class="correct"> c) Kinepolis</label>
+        </div>
+        <details class="hint"><summary>✦ Hint</summary><p>You were just there, at EP. 09.</p></details>
+      </fieldset>
+
+      <section class="score" aria-live="polite">
+        <h2>Final score</h2>
+        <p class="points">Your XP:</p>
+        <p>All 10 correct? Then you are a true <strong>Haarlem Quest Master</strong>! ✦</p>
+        <button class="btn" type="reset">Play again ↺</button>
+      </section>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>✦ Haarlem Quest · Made by [name 1] &amp; [name 2] · ROC Nova College · 2026</p>
+      <p><a href="about.html#sources">Sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

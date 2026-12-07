@@ -1,0 +1,808 @@
+/* =========================================================
+   Haarlem Quest – Anime & Comic Trail
+   Eén stylesheet voor alle pagina's (NL + EN).
+
+   Inhoud:
+   1. Variabelen (kleurenpalet uit het onderzoek)
+   2. Basis
+   3. Header & navigatie
+   4. Knoppen, labels, tekstballon
+   5. Hero (speedlines, sterretjes, sakura)
+   6. Intro met mascotte
+   7. Kaarten (episodes)
+   8. Route
+   9. Locatiepagina (manga-panelen)
+   10. Puzzeltocht / quiz
+   11. Footer
+   12. Responsive
+   ========================================================= */
+
+
+/* ---------- 1. Variabelen ---------- */
+:root {
+  --night: #1E1442;    /* tekst en donkere vlakken */
+  --lav: #F6F0FF;      /* lichte achtergrond */
+  --sakura: #FF7EB6;   /* decoratie, tekst op donker */
+  --magenta: #C2185B;  /* knoppen, koppen op licht */
+  --cyan: #3FC1FF;     /* links en randen op donker */
+  --star: #FFE45E;     /* badges, sterretjes, XP */
+  --good: #2E7D32;     /* goed antwoord */
+  --bad: #B00020;      /* fout antwoord */
+
+  --border: 3px solid var(--night);
+  --shadow: 6px 6px 0 var(--night);   /* harde "manga" schaduw */
+  --radius: 16px;
+}
+
+
+/* ---------- 2. Basis ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  line-height: 1.6;
+  color: var(--night);
+  background-color: var(--lav);
+  /* screentone: kleine roze stipjes, zoals in manga */
+  background-image: radial-gradient(var(--sakura) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0.2em 0 0.4em;
+}
+
+/* kleine katakana boven een kop (alleen decoratie) */
+.jp {
+  display: block;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  font-size: 0.5em;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: var(--magenta);
+}
+
+a {
+  color: var(--magenta);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+/* witte "pagina" waar tekst op staat */
+.section {
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  margin: 40px 0;
+}
+
+.page-title {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--magenta);
+  text-shadow: 3px 3px 0 var(--star);
+  margin-top: 40px;
+}
+
+/* link om direct naar de inhoud te springen (toegankelijkheid) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 10;
+  background: var(--star);
+  padding: 8px 14px;
+  border: var(--border);
+}
+
+
+/* ---------- 3. Header & navigatie ---------- */
+.site-header {
+  background: var(--night);
+  color: #fff;
+}
+
+.site-header .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1.5rem;
+  color: var(--star);
+  text-decoration: none;
+  display: inline-block;
+  transform: rotate(-3deg);
+}
+
+.logo span {
+  color: var(--sakura);
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+}
+
+.main-nav a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  color: var(--cyan);
+}
+
+/* de pagina waar je nu bent */
+.main-nav a[aria-current="page"] {
+  color: var(--star);
+  border-bottom: 3px solid var(--star);
+}
+
+/* taalknop NL | EN */
+.main-nav .lang {
+  border: 2px solid var(--cyan);
+  border-radius: 999px;
+  padding: 2px 12px;
+  color: var(--cyan);
+}
+
+
+/* ---------- 4. Knoppen, labels, tekstballon ---------- */
+.btn {
+  display: inline-block;
+  font-family: "Dela Gothic One", sans-serif;
+  background: var(--magenta);
+  color: #fff;
+  padding: 12px 26px;
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--night);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover,
+.btn:focus {
+  transform: translate(-2px, -2px) rotate(-2deg);
+  box-shadow: 6px 6px 0 var(--night);
+}
+
+.btn-alt {
+  background: var(--star);
+  color: var(--night);
+}
+
+.tag {
+  display: inline-block;
+  background: var(--star);
+  border: 2px solid var(--night);
+  border-radius: 8px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* tekstballon met een puntje onderaan */
+.bubble {
+  position: relative;
+  background: #fff;
+  color: var(--night);
+  border: var(--border);
+  border-radius: 24px;
+  padding: 16px 20px;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 40px;
+  bottom: -18px;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-right: var(--border);
+  border-bottom: var(--border);
+  transform: skewY(30deg) rotate(30deg);
+}
+
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 40px 20px;
+  /* speedlines (conic) over een paarse gloed (radial) */
+  background:
+    repeating-conic-gradient(from 0deg at 50% 55%, rgba(255, 255, 255, 0.07) 0deg 3deg, transparent 3deg 9deg),
+    radial-gradient(circle at 50% 55%, #4a2d8f 0%, var(--night) 70%);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 10vw, 5rem);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 4px 4px 0 var(--magenta), 8px 8px 0 var(--night);
+}
+
+.hero .jp {
+  font-size: 1.2rem;
+  letter-spacing: 10px;
+  color: var(--sakura);
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 14px auto 26px;
+  font-size: 1.1rem;
+}
+
+/* sterretjes die twinkelen */
+.sparkle {
+  position: absolute;
+  color: var(--star);
+  font-size: 1.8rem;
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.2;
+    transform: scale(0.6) rotate(45deg);
+  }
+}
+
+/* vallende sakurablaadjes */
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 14px;
+  height: 10px;
+  background: var(--sakura);
+  border-radius: 14px 0;
+  opacity: 0.85;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(520px) translateX(60px) rotate(360deg);
+  }
+}
+
+/* positie en snelheid per blaadje/sterretje */
+.p1 { left: 8%;  animation-duration: 7s; }
+.p2 { left: 28%; animation-duration: 9s;  animation-delay: 2s; }
+.p3 { left: 55%; animation-duration: 8s;  animation-delay: 1s; }
+.p4 { left: 78%; animation-duration: 10s; animation-delay: 3s; }
+.p5 { left: 92%; animation-duration: 7.5s; animation-delay: 4s; }
+.s1 { top: 40px;     left: 12%; }
+.s2 { top: 90px;     right: 14%; animation-delay: 0.6s; }
+.s3 { bottom: 60px;  left: 20%;  animation-delay: 1.2s; }
+.s4 { bottom: 90px;  right: 22%; animation-delay: 1.8s; }
+
+/* minder beweging voor wie dat in zijn systeem heeft aangezet */
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .sparkle {
+    animation: none;
+  }
+}
+
+
+/* ---------- 6. Intro met mascotte ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin: 40px 0;
+}
+
+.chibi {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: var(--border);
+  background: var(--sakura);
+  box-shadow: 4px 4px 0 var(--night);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.6rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.facts li {
+  background: var(--night);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.facts strong {
+  display: block;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 2rem;
+  color: var(--star);
+}
+
+
+/* ---------- 7. Kaarten (episodes) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+}
+
+.card {
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.card .body {
+  padding: 12px 16px 16px;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  margin-top: 8px;
+}
+
+/* plek voor een foto; nu een gestreept vlak met een icoon */
+.panel-img {
+  position: relative;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: repeating-linear-gradient(-45deg, #e7dcff 0 12px, var(--lav) 12px 24px);
+}
+
+.panel-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* "EP. 01" label linksboven */
+.ep {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--night);
+  color: var(--star);
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.center {
+  text-align: center;
+}
+
+
+/* ---------- 8. Route ---------- */
+.route {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.map {
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 320px;
+}
+
+/* de kaart zelf (gemaakt met Leaflet in js/kaart.js) */
+#kaart {
+  height: 400px;
+  width: 100%;
+}
+
+/* genummerde speldjes op de kaart */
+.pin {
+  background: var(--sakura);
+  color: var(--night);
+  border: 3px solid var(--night);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--night);
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 0.75rem;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* genummerde lijst met roze rondjes */
+.stops {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+}
+
+.stops li {
+  padding: 4px 0;
+  font-weight: 700;
+  break-inside: avoid;
+}
+
+/* de namen in de lijst zijn links naar de locatiepagina */
+.stops a {
+  color: var(--night);
+  text-decoration: none;
+}
+
+.stops a:hover,
+.stops a:focus {
+  color: var(--magenta);
+  text-decoration: underline;
+}
+
+/* het nummer is een link naar de route in Google Maps */
+.stops .nr {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  text-align: center;
+  line-height: 22px;
+  font-size: 0.8rem;
+  border: 2px solid var(--night);
+  border-radius: 50%;
+  background: var(--sakura);
+  transition: transform 0.15s;
+}
+
+.stops .nr:hover,
+.stops .nr:focus {
+  background: var(--star);
+  color: var(--night);
+  text-decoration: none;
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #5b4f86;
+}
+
+
+/* ---------- 9. Locatiepagina (manga-panelen) ---------- */
+.panels {
+  display: grid;
+  gap: 32px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel .panel-img {
+  height: auto;
+  min-height: 200px;
+  font-size: 4rem;
+}
+
+/* elk tweede paneel: foto rechts, zoals een manga-pagina */
+.panel:nth-child(even) {
+  grid-template-columns: 1fr 240px;
+}
+
+.panel:nth-child(even) .panel-img {
+  order: 2;
+}
+
+.panel .body {
+  padding: 20px 24px;
+}
+
+.panel h2 {
+  font-size: 1.6rem;
+  color: var(--magenta);
+}
+
+.panel p {
+  margin: 0.4em 0;
+}
+
+.panel address {
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* snelmenu bovenaan de locatiepagina */
+.ep-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+}
+
+.ep-nav a {
+  display: block;
+  background: var(--night);
+  color: var(--star);
+  text-decoration: none;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.ep-nav a:hover,
+.ep-nav a:focus {
+  background: var(--magenta);
+  color: #fff;
+}
+
+
+/* ---------- 10. Puzzeltocht / quiz ---------- */
+/*
+   Hoe werkt de score zonder JavaScript?
+   - Elk goed antwoord heeft class="correct".
+   - Met een CSS-counter tellen we hoeveel .correct-rondjes aangevinkt zijn.
+   - Onderaan (.score) laten we de counter zien met ::after.
+   Een counter telt alleen elementen die vóór de plek staan waar je
+   hem toont. Daarom staat de score onderaan het formulier.
+*/
+.quiz {
+  counter-reset: xp;
+  background: var(--night);
+  color: #fff;
+  border-radius: var(--radius);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.question {
+  border: 0;
+  margin: 0 0 40px;
+  padding: 0;
+}
+
+/* "EP. 04 / 10" en de locatie */
+.question legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 800;
+  color: var(--sakura);
+  margin-bottom: 12px;
+}
+
+.question legend span {
+  color: var(--star);
+  font-family: "Dela Gothic One", sans-serif;
+}
+
+.question .bubble {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 34px;
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+}
+
+.answers label {
+  display: block;
+  background: #2f2363;
+  border: 3px solid var(--cyan);
+  border-radius: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.answers label:hover {
+  background: var(--cyan);
+  color: var(--night);
+}
+
+.answers input {
+  accent-color: var(--magenta);
+  margin-right: 8px;
+}
+
+/* feedback: goed = groen, fout = rood (met :has) */
+.answers label:has(input.correct:checked) {
+  background: var(--good);
+  border-color: var(--star);
+  color: #fff;
+}
+
+.answers label:has(input.correct:checked)::after {
+  content: "  ✦ +10 XP";
+  color: var(--star);
+}
+
+.answers label:has(input:not(.correct):checked) {
+  background: var(--bad);
+  border-color: var(--sakura);
+  color: #fff;
+}
+
+.answers label:has(input:not(.correct):checked)::after {
+  content: "  ✗";
+}
+
+/* XP tellen */
+.quiz input.correct:checked {
+  counter-increment: xp 10;
+}
+
+.hint {
+  margin-top: 14px;
+}
+
+.hint summary {
+  cursor: pointer;
+  color: var(--star);
+  font-weight: 800;
+}
+
+.hint p {
+  margin: 6px 0 0;
+  color: var(--lav);
+}
+
+/* eindscherm met score */
+.score {
+  text-align: center;
+  background: var(--star);
+  color: var(--night);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.score h2 {
+  margin: 0;
+}
+
+.score .points::after {
+  content: counter(xp) " / 100 XP";
+  display: block;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 2.6rem;
+}
+
+/* reset-knop in dezelfde stijl als .btn */
+.quiz button {
+  font: inherit;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+
+/* ---------- 11. Footer ---------- */
+.site-footer {
+  background: var(--night);
+  color: var(--lav);
+  padding: 24px 20px;
+  font-size: 0.9rem;
+}
+
+.site-footer .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-footer a {
+  color: var(--cyan);
+}
+
+
+/* ---------- 12. Responsive ---------- */
+@media (max-width: 800px) {
+  .cards,
+  .route,
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  /* panelen onder elkaar: foto boven, tekst onder */
+  .panel,
+  .panel:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .panel:nth-child(even) .panel-img {
+    order: 0;
+  }
+
+  .stops {
+    columns: 1;
+  }
+}
+
+/* knop onderaan een pagina */
+.cta {
+  text-align: center;
+  margin-top: 40px;
+}
